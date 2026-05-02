@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Grotesk", ui-monospace, SFMono-Regular, monospace;
+
+  --color-surface: #fbf8ff;
+  --color-surface-container-low: #f4f2ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-high: #e5e6fe;
+  --color-on-surface: #181b2b;
+  --color-on-surface-variant: #444654;
+
+  --color-primary: #2a4dd7;
+  --color-primary-container: #4868f1;
+  --color-on-primary: #ffffff;
+
+  --color-secondary: #4f5b93;
+  --color-secondary-container: #b5c0ff;
+  --color-on-secondary-container: #424d84;
+
+  --color-tertiary: #954500;
+  --color-tertiary-container: #bb5800;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-outline: #747686;
+  --color-outline-variant: #c4c5d7;
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.5rem;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+.dark {
+  --color-surface: #181b2c;
+  --color-surface-container-low: #141725;
+  --color-surface-container-lowest: #0f111c;
+  --color-surface-container-high: #20243b;
+  --color-on-surface: #e2e8f0;
+  --color-on-surface-variant: #94a3b8;
+
+  --color-primary: #bac3ff;
+  --color-primary-container: #2a4dd7;
+  --color-on-primary: #001a68;
+
+  --color-secondary: #bec6dc;
+  --color-secondary-container: #3e4759;
+  --color-on-secondary-container: #dae2f9;
+
+  --color-outline: #8e9099;
+  --color-outline-variant: #44474e;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/80 backdrop-blur-md;
+  }
+
+  .technical-data {
+    @apply font-mono text-xs tracking-wider uppercase;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Markdown Styling for AI Assistant */
+.prose strong { @apply font-bold text-on-surface; }
+.prose ul { @apply list-disc list-inside space-y-1 my-2; }
+.prose ol { @apply list-decimal list-inside space-y-1 my-2; }
+.prose li { @apply ml-4; }
+.prose code { @apply bg-surface-container-high px-1.5 py-0.5 rounded text-xs font-mono text-primary; }
+.prose pre { @apply bg-surface-container-lowest p-4 rounded-2xl border border-outline-variant/10 my-4 overflow-x-auto; }
+.prose p { @apply mb-3 last:mb-0; }
+.prose h1, .prose h2, .prose h3 { @apply font-bold text-on-surface mt-4 mb-2; }

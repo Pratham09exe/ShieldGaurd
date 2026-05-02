@@ -1,0 +1,15 @@
+# IDEs
+.vscode/
+.idea/
+
+# Ignore sensitive and local test folders
+/Quarantine/
+/Samples/
+/Downloads/
+
+# Presentation
+ShieldGuard PPT.pptx
+
+# OS generated files
+.DS_Store
+Thumbs.db
